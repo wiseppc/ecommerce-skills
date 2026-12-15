@@ -1,0 +1,25 @@
+{
+  "name": "wiseppc-seller-skills",
+  "owner": {
+    "name": "WisePPC"
+  },
+  "metadata": {
+    "description": "Read-only Amazon Ads and inventory reviews for sellers."
+  },
+  "plugins": [
+    {
+      "name": "skills-for-sellers",
+      "source": "./",
+      "strict": false,
+      "version": "0.2.0",
+      "description": "Five read-only skills for Amazon Ads and inventory planning.",
+      "skills": [
+        "./skills/amazon-ads-bid-optimization",
+        "./skills/amazon-ads-delivery-monitoring",
+        "./skills/amazon-ads-change-evaluation",
+        "./skills/amazon-ads-search-term-harvesting",
+        "./skills/inventory-replenishment-planning"
+      ]
+    }
+  ]
+}

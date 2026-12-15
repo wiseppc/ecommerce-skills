@@ -1,0 +1,180 @@
+{
+  "skills": [
+    {
+      "category": "Advertising",
+      "examples": [
+        {
+          "followUp": "Check which other targets share the adjustment. After any approved change, compare actual cost per click and impressions by placement, then check ACOS when the sales figures settle.",
+          "input": "Can I lower the rest-of-search bid on my fictional Woven planters campaign? Use the bundled examples/input.json.",
+          "label": "Lower the rest-of-search bid while protecting top of search",
+          "metrics": [
+            {
+              "label": "Target ACOS",
+              "value": "25%"
+            },
+            {
+              "label": "Rest-of-search implied ACOS",
+              "value": "60%"
+            },
+            {
+              "label": "Top-of-search implied ACOS",
+              "value": "16.2%"
+            },
+            {
+              "label": "Rest-of-search CPC goal",
+              "value": "$0.375"
+            }
+          ],
+          "reason": "Rest of search has an implied ACOS of 60% against a 25% target. The model uses recent cost per click and earlier sales per click after attribution settled. Cutting the base from $1.00 to $0.90 lowers the rest-of-search bid by 10%. Raising the top-of-search adjustment from 44% to 60% keeps its effective bid at $1.44 ($0.90 × 1.60).",
+          "verdict": "Test a $0.90 base bid with a 60% top-of-search adjustment in the simulator."
+        }
+      ],
+      "prompt": "Use amazon-ads-bid-optimization with read-only WisePPC reports. Follow SKILL.md and references/wiseppc.md, confirm the seller and marketplace, and run the bundled analyzer on my data. Check the bidding strategy and which targets share the placement settings. Compare current and proposed effective bids by placement against my target ACOS and maximum cut. Flag missing evidence. Make no account changes.",
+      "requires": "Current bid and placement settings, applied Ads edits, daily traffic, settled conversion history and scenario limits.",
+      "slug": "amazon-ads-bid-optimization",
+      "summary": "Model a Sponsored Products bid change and check which placements would lose or keep their current effective bids.",
+      "title": "Amazon Ads Bid Optimization"
+    },
+    {
+      "category": "Advertising",
+      "examples": [
+        {
+          "followUp": "Compare the tray ads by placement and target. Check that shoppers could buy the shelf again before measuring recovery. Rerun the ranking with the complete tote report.",
+          "input": "Why did delivery drop across my fictional trays, shelves and totes campaigns? Use the bundled examples/input.json.",
+          "label": "One tray size lost 800 impressions. The two sizes together lost 20.",
+          "metrics": [
+            {
+              "label": "Oak trays small impressions lost",
+              "value": "800"
+            },
+            {
+              "label": "Oak trays large impressions gained",
+              "value": "780"
+            },
+            {
+              "label": "Oak trays combined impressions lost",
+              "value": "20"
+            },
+            {
+              "label": "Birch shelves impressions",
+              "value": "0"
+            }
+          ],
+          "reason": "Compared with its July 6–9 daily average, the small tray ad lost 800 impressions on July 10. The large tray ad gained 780. The shelf ad recorded zero impressions while the item was unavailable. The tote report covered only part of the day, so it stays out of the ranking.",
+          "verdict": "Check where the two tray ads appeared before changing either bid."
+        }
+      ],
+      "prompt": "Use amazon-ads-delivery-monitoring with read-only WisePPC reports. Follow SKILL.md and references/wiseppc.md, confirm the seller and marketplace, and run the bundled analyzer on my data. Confirm the Ads profile and comparison dates. Rank losses by campaign, reconcile other sizes or colors in the same family, and separate ads with missing days from those with zero impressions. Flag missing evidence. Make no account changes.",
+      "requires": "Daily ad impressions, clicks and spend, product and campaign mappings, and dated delivery or availability signals.",
+      "slug": "amazon-ads-delivery-monitoring",
+      "summary": "Rank drops in Sponsored Products impressions and separate a recorded zero from an incomplete day of reporting.",
+      "title": "Amazon Ads Delivery Monitoring"
+    },
+    {
+      "category": "Advertising",
+      "examples": [
+        {
+          "followUp": "Check the excluded dates and any other changes in the auction. Start a fresh comparison at the budget edit once enough comparable days have settled.",
+          "input": "What changed after the bid edit for my fictional Blue garden jugs campaign? Use the bundled examples/input.json.",
+          "label": "Separate a bid change from a later budget change",
+          "metrics": [
+            {
+              "label": "Daily impressions before",
+              "value": "1,200"
+            },
+            {
+              "label": "Daily impressions after",
+              "value": "950"
+            },
+            {
+              "label": "Mature ACOS before",
+              "value": "23.3%"
+            },
+            {
+              "label": "Mature ACOS after",
+              "value": "25.5%"
+            }
+          ],
+          "reason": "Across five matched weekday pairs, average daily impressions fell from 1,200 to 950. That 20.8% drop crossed the example’s 20% limit. Only three pairs had settled sales. Their ACOS rose from 23.3% to 25.5%. Days with stock constraints or mismatched prices or promotions were excluded.",
+          "verdict": "Investigate the drop in impressions after the bid edit. Evaluate the later budget change separately."
+        }
+      ],
+      "prompt": "Use amazon-ads-change-evaluation with read-only WisePPC reports. Follow SKILL.md and references/wiseppc.md, confirm the seller and marketplace, and run the bundled analyzer on my data. Identify the applied edit and any later changes. Show matched dates and exclusions, distinguish delivery from settled sales, and tell me whether the sample supports a rollback review. Flag missing evidence. Make no account changes.",
+      "requires": "Timestamped applied Ads edits, daily placement activity, stock, price and promotions, and comparison guardrails.",
+      "slug": "amazon-ads-change-evaluation",
+      "summary": "Compare Sponsored Products performance before and after an edit using days matched by weekday, price and promotion.",
+      "title": "Amazon Ads Change Evaluation"
+    },
+    {
+      "category": "Advertising",
+      "examples": [
+        {
+          "followUp": "The replacement exact match for “felt catchall” served at rest of search, but its $12 spend on $30 in sales put ACOS at 40%. Two newer orders on the original target are still within the attribution window. Recheck both targets before excluding the query.",
+          "input": "Which searches should I harvest or exclude in the fictional felt tray audit in examples/input.json?",
+          "label": "Three search terms, three different decisions",
+          "metrics": [
+            {
+              "label": "Stackable felt trays orders",
+              "value": "4"
+            },
+            {
+              "label": "Felt desk trays healthy spend",
+              "value": "66.7%"
+            },
+            {
+              "label": "Felt catchall spend",
+              "value": "$52"
+            },
+            {
+              "label": "Felt catchall estimated order gap",
+              "value": "6"
+            }
+          ],
+          "reason": "“Stackable felt trays” earned four settled orders and has no exact match for this variation. For “felt desk trays,” top of search accounted for $70 of $105 in spend at 20% ACOS, below the 25% target. For “felt catchall,” $52 in settled spend at rest of search produced zero orders. The benchmark predicted six.",
+          "verdict": "Test “stackable felt trays” as an exact-match keyword. Keep “felt desk trays” active. Review “felt catchall” before adding a negative exact keyword."
+        }
+      ],
+      "prompt": "Use amazon-ads-search-term-harvesting with read-only WisePPC reports. Follow SKILL.md and references/wiseppc.md, confirm the seller and marketplace, and run the bundled analyzer on my data. Check settled search terms against current targets and negatives. For each proposed exclusion show spend, orders and replacement delivery for the same variation and placement. Separate newer clicks. Flag missing evidence. Make no account changes.",
+      "requires": "Settled Sponsored Products search terms, current targets and exclusions, placement benchmarks, query intent and decision limits.",
+      "slug": "amazon-ads-search-term-harvesting",
+      "summary": "Find searches worth testing as exact-match keywords and check which placements an exclusion could cut off.",
+      "title": "Amazon Ads Search Term Harvesting"
+    },
+    {
+      "category": "Inventory",
+      "examples": [
+        {
+          "followUp": "Check whether another receipt can be ready for sale by June 13. Reconcile overdue shipments and count each transfer once before placing the order.",
+          "input": "When will the fictional felt tray run short and how much should I expedite or reorder using examples/input.json?",
+          "label": "A supplier order cannot cover the first shortage",
+          "metrics": [
+            {
+              "label": "Daily in-stock demand",
+              "value": "10 units"
+            },
+            {
+              "label": "First FBA shortfall",
+              "value": "June 13"
+            },
+            {
+              "label": "First network shortfall",
+              "value": "June 23"
+            },
+            {
+              "label": "Supplier proposal",
+              "value": "72 units"
+            }
+          ],
+          "reason": "Combined stock runs short on June 23. New supplier stock could be ready for sale on June 25. Two 24-unit cases cover the projected 44-unit gap including safety stock. The supplier’s 72-unit minimum raises the order to three cases.",
+          "verdict": "Plan for a six-unit FBA shortage on June 13. The earliest transfer from AWD is one 12-unit case on June 14."
+        }
+      ],
+      "prompt": "Use inventory-replenishment-planning with read-only WisePPC reports. Follow SKILL.md and references/wiseppc.md, confirm the seller and marketplace, and run the bundled analyzer on my data. Reconcile the SKU’s stock and dated receipts. Ask for missing supplier or warehouse terms. Calculate the first shortage, feasible transfer dates and order quantity after case sizes and minimums. Flag missing evidence. Make no account changes.",
+      "requires": "Dated stock and shipment records, historical in-stock sales, transfer capacity, supplier lead time, safety days, case packs and MOQ.",
+      "slug": "inventory-replenishment-planning",
+      "summary": "Estimate when FBA stock runs short, which transfers can arrive in time and how many cases to order from a supplier.",
+      "title": "Inventory Replenishment Planning"
+    }
+  ],
+  "version": "0.2.0"
+}
