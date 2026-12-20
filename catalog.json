@@ -174,7 +174,42 @@
       "slug": "inventory-replenishment-planning",
       "summary": "Estimate when FBA stock runs short, which transfers can arrive in time and how many cases to order from a supplier.",
       "title": "Inventory Replenishment Planning"
+    },
+    {
+      "category": "Research",
+      "examples": [
+        {
+          "followUp": "Revisit searches where only daily results showed a competitor. Compare the next monthly snapshot before concluding that shoppers switched products.",
+          "input": "Which products compete with the fictional packing cubes in examples/input.json?",
+          "label": "Two colors, one competing product",
+          "metrics": [
+            {
+              "label": "Core terms selected for refresh",
+              "value": "2"
+            },
+            {
+              "label": "Clicked ASINs on core searches",
+              "value": "4"
+            },
+            {
+              "label": "Competitor families on core searches",
+              "value": "3"
+            },
+            {
+              "label": "Families seen only in daily core results",
+              "value": "1"
+            }
+          ],
+          "reason": "For “travel cubes,” blue and gray ranked first and third in the same week. The family counts once. Case Kit appeared only in a daily result.",
+          "verdict": "Travel Pack appears for both “travel cubes” and “suitcase organizer.” Its blue and gray sets belong to the same family. The pink sibling appears only in the catalog."
+        }
+      ],
+      "prompt": "Use Product Universe with WisePPC MCP for [ASIN] in [marketplace]. Build my prioritized keyword list and competitor map, explain your choices, and flag any data gaps. Compare with my previous reports if attached. Make no account changes.",
+      "requires": "Your Amazon marketplace and ASIN or model — or a product idea and two starting keywords.",
+      "slug": "product-universe",
+      "summary": "Discover the keywords that matter for your product and the competitors you’re up against.",
+      "title": "Product Universe"
     }
   ],
-  "version": "0.2.0"
+  "version": "0.3.0"
 }
