@@ -271,13 +271,13 @@ def analyze(data):
             destination_blocks = matching_negatives(exclusions, exact_owner, "keyword", query)
             audited.update(destination_blocks)
             blocked_exact = bool(destination_blocks)
-            proven_places = sorted(place for place, count in exact["observed"].items()
-                                   if count >= min_delivery and exact["isolated"] and not blocked_exact
-                                   and exact_owner != owner)
-            alternatives.append(dict(exact, proven_placements=proven_places, blocked=blocked_exact))
+            verified_places = sorted(place for place, count in exact["observed"].items()
+                                     if count >= min_delivery and exact["isolated"] and not blocked_exact
+                                     and exact_owner != owner)
+            alternatives.append(dict(exact, verified_placements=verified_places, blocked=blocked_exact))
         # Require one independently serving destination for every weak placement.
         replacement = bool(weak_places) and any(
-            weak_places <= set(exact["proven_placements"]) for exact in alternatives)
+            weak_places <= set(exact["verified_placements"]) for exact in alternatives)
         volume_ok = not min_volume or volume is not None and volume >= min_volume
         efficient = sales > 0 and target is not None and spend / sales <= target
         weak = target is not None and bool(weak_places) and (sales == 0 or spend / sales > target)
@@ -291,8 +291,8 @@ def analyze(data):
             action, reason = "review_product_target", "resolve full product variation and existing product exclusions"
         elif blocked_by:
             if intent == "relevant" and orders >= min_orders and not any(
-                    converting_places <= set(exact["proven_placements"]) for exact in alternatives):
-                action, reason = "audit_existing_negative", "historical orders lack a proven unblocked exact"
+                    converting_places <= set(exact["verified_placements"]) for exact in alternatives):
+                action, reason = "audit_existing_negative", "historical orders lack a verified unblocked exact"
             else:
                 action, reason = "already_blocked", "matching current exclusion at campaign or ad-group scope"
         elif not eligible_source:
@@ -308,7 +308,7 @@ def analyze(data):
         elif strong_weakness and healthy_fraction is not None and healthy_fraction >= healthy_share:
             action, reason = "review_placement", "healthy placements carry the configured share of source spend"
         elif strong_weakness and replacement:
-            action, reason = "propose_negative_exact", "weak source has a proven exact across its weak placements"
+            action, reason = "propose_negative_exact", "weak source has a verified exact across its weak placements"
         elif strong_weakness or (efficient and orders >= min_orders and clicks >= min_click):
             if alternatives:
                 if strong_weakness:

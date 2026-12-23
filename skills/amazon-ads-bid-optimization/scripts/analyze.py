@@ -270,7 +270,7 @@ def analyze(bundle):
         }
 
     proposal = None
-    if not all(bundle["readiness"].values()) or strategy != "fixed":
+    if not all(bundle["readiness"].values()) or strategy not in ("fixed", "down_only"):
         decision = "verify_settings_history_and_bid_scope"
     elif len(recent) < min_days or missing_recent:
         decision = "wait_for_covered_delivery"

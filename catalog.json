@@ -4,7 +4,7 @@
       "category": "Advertising",
       "examples": [
         {
-          "followUp": "Check which other targets share the adjustment. After any approved change, compare actual cost per click and impressions by placement, then check ACOS when the sales figures settle.",
+          "followUp": "Check which other targets share the adjustment. After any approved change, compare actual cost per click and impressions by placement after three full days, then check ACOS when sales settle.",
           "input": "Can I lower the rest-of-search bid on my fictional Woven planters campaign? Use the bundled examples/input.json.",
           "label": "Lower the rest-of-search bid while protecting top of search",
           "metrics": [
@@ -29,10 +29,10 @@
           "verdict": "Test a $0.90 base bid with a 60% top-of-search adjustment in the simulator."
         }
       ],
-      "prompt": "Use amazon-ads-bid-optimization with read-only WisePPC reports. Follow SKILL.md and references/wiseppc.md, confirm the seller and marketplace, and run the bundled analyzer on my data. Check the bidding strategy and which targets share the placement settings. Compare current and proposed effective bids by placement against my target ACOS and maximum cut. Flag missing evidence. Make no account changes.",
-      "requires": "Current bid and placement settings, applied Ads edits, daily traffic, settled conversion history and scenario limits.",
+      "prompt": "Use Amazon Ads Bid Optimization with WisePPC MCP for [campaign] in [marketplace] against a [target ACOS] target and [10%] max cut. Check bidding strategy, active rules, and shared targets, compare current and proposed effective bids by placement, and flag any data gaps or holds. Make no account changes.",
+      "requires": "Your marketplace, campaign, target ACOS, and maximum cut — plus current settings, applied edits, recent clicks, and settled conversion history.",
       "slug": "amazon-ads-bid-optimization",
-      "summary": "Model a Sponsored Products bid change and check which placements would lose or keep their current effective bids.",
+      "summary": "Model a Sponsored Products bid cut by placement so you lower wasted spend without starving winning placements.",
       "title": "Amazon Ads Bid Optimization"
     },
     {
@@ -64,10 +64,10 @@
           "verdict": "Check where the two tray ads appeared before changing either bid."
         }
       ],
-      "prompt": "Use amazon-ads-delivery-monitoring with read-only WisePPC reports. Follow SKILL.md and references/wiseppc.md, confirm the seller and marketplace, and run the bundled analyzer on my data. Confirm the Ads profile and comparison dates. Rank losses by campaign, reconcile other sizes or colors in the same family, and separate ads with missing days from those with zero impressions. Flag missing evidence. Make no account changes.",
-      "requires": "Daily ad impressions, clicks and spend, product and campaign mappings, and dated delivery or availability signals.",
+      "prompt": "Use Amazon Ads Delivery Monitoring with WisePPC MCP for [marketplace] on [date] compared with [baseline dates]. Rank real impression losses by campaign, check sibling variations across the product family, separate partial reporting days from confirmed zero delivery, and flag blockers or data gaps. Make no account changes.",
+      "requires": "Your marketplace, Ads profile, comparison dates, daily ad activity, product-family mappings, and dated stock, status, and budget signals.",
       "slug": "amazon-ads-delivery-monitoring",
-      "summary": "Rank drops in Sponsored Products impressions and separate a recorded zero from an incomplete day of reporting.",
+      "summary": "Find why Sponsored Products impressions dropped — separating real delivery loss from partial reports or traffic shifting to sibling variations.",
       "title": "Amazon Ads Delivery Monitoring"
     },
     {
@@ -99,10 +99,10 @@
           "verdict": "Investigate the drop in impressions after the bid edit. Evaluate the later budget change separately."
         }
       ],
-      "prompt": "Use amazon-ads-change-evaluation with read-only WisePPC reports. Follow SKILL.md and references/wiseppc.md, confirm the seller and marketplace, and run the bundled analyzer on my data. Identify the applied edit and any later changes. Show matched dates and exclusions, distinguish delivery from settled sales, and tell me whether the sample supports a rollback review. Flag missing evidence. Make no account changes.",
-      "requires": "Timestamped applied Ads edits, daily placement activity, stock, price and promotions, and comparison guardrails.",
+      "prompt": "Use Amazon Ads Change Evaluation with WisePPC MCP for [campaign] in [marketplace] around the edit on [date]. Show matched comparable days and exclusions, separate fast delivery changes from settled sales results, flag rollback triggers or later edits, and note any data gaps. Make no account changes.",
+      "requires": "Your marketplace, campaign, exact applied edit time, daily placement activity, and dated stock, price, and promotion history.",
       "slug": "amazon-ads-change-evaluation",
-      "summary": "Compare Sponsored Products performance before and after an edit using days matched by weekday, price and promotion.",
+      "summary": "Measure what changed after an Amazon Ads edit using comparable days matched by weekday, price, and promotion.",
       "title": "Amazon Ads Change Evaluation"
     },
     {
@@ -134,10 +134,10 @@
           "verdict": "Test “stackable felt trays” as an exact-match keyword. Keep “felt desk trays” active. Review “felt catchall” before adding a negative exact keyword."
         }
       ],
-      "prompt": "Use amazon-ads-search-term-harvesting with read-only WisePPC reports. Follow SKILL.md and references/wiseppc.md, confirm the seller and marketplace, and run the bundled analyzer on my data. Check settled search terms against current targets and negatives. For each proposed exclusion show spend, orders and replacement delivery for the same variation and placement. Separate newer clicks. Flag missing evidence. Make no account changes.",
-      "requires": "Settled Sponsored Products search terms, current targets and exclusions, placement benchmarks, query intent and decision limits.",
+      "prompt": "Use Amazon Ads Search Term Harvesting with WisePPC MCP for [ASIN or product] in [marketplace] against a [target ACOS] target. Combine singular and plural forms, prioritize exact-keyword trials and safe exclusions by placement, audit existing negatives blocking converting terms, and flag data gaps. Make no account changes.",
+      "requires": "Your marketplace, ASIN or product, target ACOS, settled search terms, current targets and negatives, and SQP or Top Search Terms data.",
       "slug": "amazon-ads-search-term-harvesting",
-      "summary": "Find searches worth testing as exact-match keywords and check which placements an exclusion could cut off.",
+      "summary": "Find winning searches to promote as exact keywords and review wasted search terms without cutting profitable placements.",
       "title": "Amazon Ads Search Term Harvesting"
     },
     {
@@ -169,10 +169,10 @@
           "verdict": "Plan for a six-unit FBA shortage on June 13. The earliest transfer from AWD is one 12-unit case on June 14."
         }
       ],
-      "prompt": "Use inventory-replenishment-planning with read-only WisePPC reports. Follow SKILL.md and references/wiseppc.md, confirm the seller and marketplace, and run the bundled analyzer on my data. Reconcile the SKU’s stock and dated receipts. Ask for missing supplier or warehouse terms. Calculate the first shortage, feasible transfer dates and order quantity after case sizes and minimums. Flag missing evidence. Make no account changes.",
-      "requires": "Dated stock and shipment records, historical in-stock sales, transfer capacity, supplier lead time, safety days, case packs and MOQ.",
+      "prompt": "Use Inventory Replenishment Planning with WisePPC MCP for [SKU] in [marketplace]. Reconcile FBA, AWD, and in-flight shipments once, separate sellable, FBA pipeline, and total cover, ask for any warehouse stock or open POs, and project dated transfer and supplier case needs. Make no account changes.",
+      "requires": "Your marketplace and SKU, current FBA and AWD stock, open shipments, in-stock sales history, lead times, case sizes, and MOQ.",
       "slug": "inventory-replenishment-planning",
-      "summary": "Estimate when FBA stock runs short, which transfers can arrive in time and how many cases to order from a supplier.",
+      "summary": "Project when FBA stock runs short, time AWD transfers without double-counting, and size supplier reorders to whole cases.",
       "title": "Inventory Replenishment Planning"
     },
     {
@@ -209,7 +209,42 @@
       "slug": "product-universe",
       "summary": "Discover the keywords that matter for your product and the competitors you’re up against.",
       "title": "Product Universe"
+    },
+    {
+      "category": "Finance",
+      "examples": [
+        {
+          "followUp": "Add the missing cost for the linen towels before relying on the margin. With no cost recorded, their $1,820 of net proceeds counts as profit.",
+          "input": "Why did net profit fall in November for the fictional kitchen store in examples/input.json?",
+          "label": "Sales up, profit down",
+          "metrics": [
+            {
+              "label": "Net sales change",
+              "value": "+$6,390"
+            },
+            {
+              "label": "Amazon fees change",
+              "value": "+$4,440"
+            },
+            {
+              "label": "Advertising change",
+              "value": "+$2,810"
+            },
+            {
+              "label": "Net profit change",
+              "value": "-$2,383"
+            }
+          ],
+          "reason": "Net sales rose $6,390. Amazon fees rose $4,440, advertising $2,810 and recorded product cost $1,523.",
+          "verdict": "Net profit fell $2,383 to $11,975, while ordered sales rose $8,000 to $60,000."
+        }
+      ],
+      "prompt": "Use Amazon Profit and Loss with WisePPC MCP for [marketplace]. Compare [last complete month] with the month before. Build my profit and loss, reconcile the Amazon fees, explain what moved net profit, and flag missing product costs or ad days. Make no account changes.",
+      "requires": "One Amazon marketplace, the dates to compare, and your product costs if you have them.",
+      "slug": "amazon-profit-and-loss",
+      "summary": "Build your Amazon profit and loss by month and product, and see what moved net profit.",
+      "title": "Amazon Profit and Loss"
     }
   ],
-  "version": "0.3.0"
+  "version": "0.4.0"
 }

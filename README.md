@@ -1,8 +1,8 @@
 # Skills for Sellers
 
-Six read-only skills for Amazon advertising, inventory planning and keyword research, maintained by WisePPC.
+Seven read-only skills for Amazon advertising, inventory planning, keyword research and profit and loss analysis, maintained by WisePPC.
 
-Install all six skills in Claude Code
+Install all seven skills in Claude Code
 
 ```text
 /plugin marketplace add wiseppc/ecommerce-skills
@@ -25,3 +25,6 @@ For connected analysis, [connect WisePPC to your assistant](https://wiseppc.com/
 - [Amazon Ads Search Term Harvesting](skills/amazon-ads-search-term-harvesting/SKILL.md)
 - [Inventory Replenishment Planning](skills/inventory-replenishment-planning/SKILL.md)
 - [Product Universe](skills/product-universe/SKILL.md)
+- [Amazon Profit and Loss](skills/amazon-profit-and-loss/SKILL.md)
+
+Licensed under the [MIT License](LICENSE).

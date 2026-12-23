@@ -4,22 +4,23 @@
     "name": "WisePPC"
   },
   "metadata": {
-    "description": "Read-only Amazon Ads, inventory and keyword research for sellers."
+    "description": "Read-only Amazon Ads, inventory, keyword research and finance skills for sellers."
   },
   "plugins": [
     {
       "name": "skills-for-sellers",
       "source": "./",
       "strict": false,
-      "version": "0.3.0",
-      "description": "Six read-only skills for Amazon Ads, inventory planning and keyword research.",
+      "version": "0.4.0",
+      "description": "Seven read-only skills for Amazon Ads, inventory planning, keyword research and profit and loss analysis.",
       "skills": [
         "./skills/amazon-ads-bid-optimization",
         "./skills/amazon-ads-delivery-monitoring",
         "./skills/amazon-ads-change-evaluation",
         "./skills/amazon-ads-search-term-harvesting",
         "./skills/inventory-replenishment-planning",
-        "./skills/product-universe"
+        "./skills/product-universe",
+        "./skills/amazon-profit-and-loss"
       ]
     }
   ]

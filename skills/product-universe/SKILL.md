@@ -1,6 +1,7 @@
 ---
 name: product-universe
 description: Use WisePPC MCP to find and prioritize relevant search terms for an Amazon ASIN, model or product idea. For each term, identify competitors among the three most-clicked products and group their variations. On refresh, show which terms and competitors changed since the previous run.
+license: MIT
 ---
 
 # Product Universe
