@@ -169,10 +169,10 @@
           "verdict": "Plan for a six-unit FBA shortage on June 13. The earliest transfer from AWD is one 12-unit case on June 14."
         }
       ],
-      "prompt": "Use Inventory Replenishment Planning with WisePPC MCP for [SKU] in [marketplace]. Reconcile FBA, AWD, and in-flight shipments once, separate sellable, FBA pipeline, and total cover, ask for any warehouse stock or open POs, and project dated transfer and supplier case needs. Make no account changes.",
+      "prompt": "Use Inventory Replenishment Planning with WisePPC MCP for [SKU] in [marketplace]. Reconcile FBA, AWD, and in-flight shipments once, separate sellable, FBA pipeline, and total cover, ask for any warehouse stock or open POs, and project dated transfer and supplier case needs. Check open AWD orders before proposing a transfer, and list expected versus received units for each FBA and AWD shipment. Make no account changes.",
       "requires": "Your marketplace and SKU, current FBA and AWD stock, open shipments, in-stock sales history, lead times, case sizes, and MOQ.",
       "slug": "inventory-replenishment-planning",
-      "summary": "Project when FBA stock runs short, time AWD transfers without double-counting, and size supplier reorders to whole cases.",
+      "summary": "Project when FBA stock runs short, time AWD transfers without double-counting, and size supplier reorders to whole cases. Check open AWD orders before a manual transfer, and list expected versus received units by shipment.",
       "title": "Inventory Replenishment Planning"
     },
     {
@@ -246,5 +246,5 @@
       "title": "Amazon Profit and Loss"
     }
   ],
-  "version": "0.4.0"
+  "version": "0.4.1"
 }
