@@ -11,7 +11,7 @@
       "name": "skills-for-sellers",
       "source": "./",
       "strict": false,
-      "version": "0.4.1",
+      "version": "0.4.2",
       "description": "Seven read-only skills for Amazon Ads, inventory planning, keyword research and profit and loss analysis.",
       "skills": [
         "./skills/amazon-ads-bid-optimization",
